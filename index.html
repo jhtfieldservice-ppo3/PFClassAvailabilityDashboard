@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planet Fitness Class Availability</title>
+<style>
+  :root {
+    --ink:#1a1c1e; --card:#fff; --line:#e2ddd2; --muted:#6b6358;
+    --open:#2f8f5b; --open-bg:#e7f3ec; --half:#b8860b; --half-bg:#faf2dd;
+    --low:#c9560f; --low-bg:#fbeadf; --full:#9a2d2d; --full-bg:#f5e3e3;
+    --paper:#f3edf7; --accent:#5b2a86; --theme:#7a3fb0; --theme-soft:#ece1f5;
+  }
+  .st-wisconsin, .st-pennsylvania, .st-texas, .st-california {}
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.5; padding:2rem 1.25rem 4rem; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  header { margin-bottom:1.25rem; }
+  h1 { font-family:"Iowan Old Style",Georgia,serif; font-size:clamp(1.7rem,4vw,2.5rem); font-weight:600; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin-top:.35rem; font-size:.95rem; }
+  .stamp { color:var(--muted); font-size:.8rem; margin-top:.5rem; }
+  .banner { background:var(--theme-soft); border:1px solid var(--line); border-left:5px solid var(--theme);
+    border-radius:10px; padding:.85rem 1rem; margin-bottom:1.25rem; font-size:.9rem; color:var(--ink); }
+  .banner b { color:var(--accent); }
+  .controls { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }
+  .controls input { flex:1; min-width:160px; padding:.55rem .7rem; border:1px solid var(--line); border-radius:8px; font-size:.9rem; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:0; background:#fff; padding:.5rem .75rem; font-size:.8rem; cursor:pointer; color:var(--muted); }
+  .seg button.active { background:var(--accent); color:#fff; }
+  .sortlabel { font-size:.82rem; color:var(--muted); margin-right:-.2rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem; }
+  .class-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem; position:relative; overflow:hidden; }
+  .class-card.st-wisconsin    { background:#e6f4e6; }
+  .class-card.st-texas        { background:#fdecd9; }
+  .class-card.st-california   { background:#fcf7d4; }
+  .class-card.st-pennsylvania { background:#e2eefb; }
+  .edge { position:absolute; left:0; top:0; bottom:0; width:5px; }
+  .toprow { display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem; }
+  .loc { font-weight:600; font-size:1.05rem; }
+  .date { color:var(--muted); font-size:.88rem; margin-bottom:.25rem; }
+  .addr { color:var(--muted); font-size:.78rem; margin-bottom:.5rem; line-height:1.3; }
+  .course { color:var(--muted); font-size:.8rem; margin-bottom:.6rem; }
+  .typetag { font-size:.7rem; font-weight:700; letter-spacing:.04em; padding:.2rem .5rem; border-radius:6px; white-space:nowrap; }
+  .tag-pf { background:#ece1f5; color:#5b2a86; }
+  .status { display:inline-flex; align-items:center; gap:.4rem; font-size:.78rem; font-weight:600; padding:.28rem .65rem; border-radius:999px; text-transform:uppercase; letter-spacing:.03em; }
+  .dot { width:8px; height:8px; border-radius:50%; }
+  .s-open{color:var(--open);background:var(--open-bg);} .s-open .dot{background:var(--open);}
+  .s-half{color:var(--half);background:var(--half-bg);} .s-half .dot{background:var(--half);}
+  .s-low{color:var(--low);background:var(--low-bg);} .s-low .dot{background:var(--low);}
+  .s-full{color:var(--full);background:var(--full-bg);} .s-full .dot{background:var(--full);}
+  .bar { height:8px; background:rgba(0,0,0,.08); border-radius:999px; margin:.9rem 0 .2rem; overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:999px; }
+  .warn { margin-top:.55rem; font-size:.82rem; font-weight:600; color:var(--low); }
+  .empty,.loading,.err { text-align:center; color:var(--muted); padding:2rem; }
+  .err { color:var(--full); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Class Seat Availability</h1>
+    <p class="sub">Live seat counts by training location and date.</p>
+    <p class="stamp" id="stamp"></p>
+  </header>
+  <div id="results"><div class="loading">Loading availability…</div></div>
+</div>
+
+<script>
+const VIEW = "PF";
+let DATA = null, filterText = '', filterAvail = 'available', sortMode = 'date';
+
+fetch('availability.json?t=' + Date.now())
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; render(); })
+  .catch(() => {
+    document.getElementById('results').innerHTML =
+      '<div class="err">Could not load availability data. It may not have been published yet.</div>';
+  });
+
+function label(k){ return {open:'Open',half:'Half full',low:'Nearly full',full:'Full'}[k]; }
+function color(k){ return {open:'var(--open)',half:'var(--half)',low:'var(--low)',full:'var(--full)'}[k]; }
+function stateClass(loc) {
+  const t = String(loc).toLowerCase();
+  if (t.includes('wisconsin'))    return 'st-wisconsin';
+  if (t.includes('texas'))        return 'st-texas';
+  if (t.includes('california'))   return 'st-california';
+  if (t.includes('pennsylvania')) return 'st-pennsylvania';
+  return '';
+}
+function stateAddress(loc) {
+  const t = String(loc).toLowerCase();
+  if (t.includes('wisconsin'))    return '1600 Landmark Drive, Cottage Grove, WI 53527';
+  if (t.includes('pennsylvania')) return '175 Logistics Drive, Hanover Township, PA 18706';
+  if (t.includes('california'))   return '201 W Carob St, Compton, CA 90220';
+  if (t.includes('texas'))        return '574 Pederson Rd, Katy, TX 77493';
+  return '';
+}
+
+function render() {
+  if (!DATA) return;
+  // the feed for this page already contains only its own type,
+  // but filter defensively in case both types ever share a feed.
+  const mine = DATA.classes.filter(c => !c.type || c.type === VIEW);
+
+  if (DATA.generated) {
+    document.getElementById('stamp').textContent = 'Updated ' + new Date(DATA.generated).toLocaleString();
+  }
+
+  const today = (() => {
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+  })();
+
+  let shown = mine.filter(c => {
+    const end = c.endSort || c.dateSort;
+    if (end && end < today) return false;
+    if (filterAvail === 'available' && c.status === 'full') return false;
+    if (filterText) {
+      const t = filterText.toLowerCase();
+      if (!String(c.location).toLowerCase().includes(t) && !String(c.date).toLowerCase().includes(t)) return false;
+    }
+    return true;
+  });
+
+  shown.sort((a,b) => sortMode === 'location'
+    ? String(a.location).localeCompare(String(b.location)) || String(a.dateSort).localeCompare(String(b.dateSort))
+    : String(a.dateSort).localeCompare(String(b.dateSort)) || String(a.location).localeCompare(String(b.location)));
+
+  document.getElementById('results').innerHTML = `
+    <div class="banner"><b>Planet Fitness In-House Technicians.</b> Only Planet Fitness in-house techs can take these courses.</div>
+    <div class="controls">
+      <input type="text" id="search" placeholder="Filter by location or date…" value="${filterText.replace(/"/g,'&quot;')}">
+      <div class="seg">
+        <button data-f="available" class="${filterAvail==='available'?'active':''}">Available</button>
+        <button data-f="all" class="${filterAvail==='all'?'active':''}">All</button>
+      </div>
+      <span class="sortlabel">Sort:</span>
+      <div class="seg">
+        <button data-sort="date" class="${sortMode==='date'?'active':''}">Date</button>
+        <button data-sort="location" class="${sortMode==='location'?'active':''}">Location</button>
+      </div>
+    </div>
+    <div class="grid">
+      ${shown.length ? shown.map(card).join('') : '<div class="empty">No classes match.</div>'}
+    </div>`;
+
+  const search = document.getElementById('search');
+  search.oninput = () => { filterText = search.value; const p = search.selectionStart; render(); const s = document.getElementById('search'); s.focus(); s.setSelectionRange(p,p); };
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filterAvail = b.dataset.f; render(); });
+  document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { sortMode = b.dataset.sort; render(); });
+}
+
+function card(c) {
+  const pct = c.total ? Math.round((c.booked / c.total) * 100) : 0;
+  const col = color(c.status);
+  const statusLabel = c.status === 'low' ? `${c.open} seat${c.open===1?'':'s'} left` : label(c.status);
+  const tag = '<span class="typetag tag-pf">PF</span>';
+  const stCls = stateClass(c.location);
+  const addr = stateAddress(c.location);
+  const dateRange = (c.endDisp && c.endDisp !== c.date)
+    ? `${esc(c.date)} – ${esc(c.endDisp)}`
+    : esc(c.date || 'No date');
+  return `
+    <div class="class-card ${stCls}">
+      <div class="edge" style="background:${col}"></div>
+      <div class="toprow">
+        <div>
+          <div class="loc">${esc(c.location) || '—'}</div>
+          <div class="date">${dateRange}</div>
+          ${addr ? `<div class="addr">${esc(addr)}</div>` : ''}
+        </div>
+        ${tag}
+      </div>
+      ${c.course ? `<div class="course">${esc(c.course)}</div>` : ''}
+      <span class="status s-${c.status}"><span class="dot"></span>${statusLabel}</span>
+      <div class="bar"><i style="width:${pct}%;background:${col}"></i></div>
+      ${c.status==='low' ? `<div class="warn">⚠ Only ${c.open} seat${c.open===1?'':'s'} remaining</div>` : ''}
+    </div>`;
+}
+function esc(s){ return String(s).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+</script>
+</body>
+</html>
