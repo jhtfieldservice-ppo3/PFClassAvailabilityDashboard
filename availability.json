@@ -1,5 +1,5 @@
 {
-    "generated":  "2026-12-21T13:49:53.9406218-06:00",
+    "generated":  "2026-12-22T11:21:51.8361467-06:00",
     "lowThreshold":  3,
     "classes":  [
                     {
@@ -8,19 +8,6 @@
                         "dateSort":  "2027-08-24",
                         "endSort":  "2027-08-25",
                         "endDisp":  "8/25/2027",
-                        "type":  "PF",
-                        "course":  "Planet Fitness",
-                        "total":  12,
-                        "booked":  0,
-                        "open":  12,
-                        "status":  "open"
-                    },
-                    {
-                        "location":  "Wisconsin",
-                        "date":  "9/21/2027",
-                        "dateSort":  "2027-09-21",
-                        "endSort":  "2027-09-22",
-                        "endDisp":  "9/22/2027",
                         "type":  "PF",
                         "course":  "Planet Fitness",
                         "total":  12,
@@ -43,6 +30,19 @@
                     },
                     {
                         "location":  "California",
+                        "date":  "10/26/2027",
+                        "dateSort":  "2027-10-26",
+                        "endSort":  "2027-10-27",
+                        "endDisp":  "10/27/2027",
+                        "type":  "PF",
+                        "course":  "Planet Fitness",
+                        "total":  12,
+                        "booked":  0,
+                        "open":  12,
+                        "status":  "open"
+                    },
+                    {
+                        "location":  "California",
                         "date":  "5/11/2027",
                         "dateSort":  "2027-05-11",
                         "endSort":  "2027-05-12",
@@ -55,11 +55,11 @@
                         "status":  "open"
                     },
                     {
-                        "location":  "Texas",
-                        "date":  "4/13/2027",
-                        "dateSort":  "2027-04-13",
-                        "endSort":  "2027-04-14",
-                        "endDisp":  "4/14/2027",
+                        "location":  "Wisconsin",
+                        "date":  "9/21/2027",
+                        "dateSort":  "2027-09-21",
+                        "endSort":  "2027-09-22",
+                        "endDisp":  "9/22/2027",
                         "type":  "PF",
                         "course":  "Planet Fitness",
                         "total":  12,
@@ -69,10 +69,10 @@
                     },
                     {
                         "location":  "Texas",
-                        "date":  "8/31/2027",
-                        "dateSort":  "2027-08-31",
-                        "endSort":  "2027-09-01",
-                        "endDisp":  "9/1/2027",
+                        "date":  "4/13/2027",
+                        "dateSort":  "2027-04-13",
+                        "endSort":  "2027-04-14",
+                        "endDisp":  "4/14/2027",
                         "type":  "PF",
                         "course":  "Planet Fitness",
                         "total":  12,
@@ -92,6 +92,19 @@
                         "booked":  7,
                         "open":  5,
                         "status":  "half"
+                    },
+                    {
+                        "location":  "Texas",
+                        "date":  "8/31/2027",
+                        "dateSort":  "2027-08-31",
+                        "endSort":  "2027-09-01",
+                        "endDisp":  "9/1/2027",
+                        "type":  "PF",
+                        "course":  "Planet Fitness",
+                        "total":  12,
+                        "booked":  0,
+                        "open":  12,
+                        "status":  "open"
                     },
                     {
                         "location":  "Pennsylvania",
@@ -172,6 +185,19 @@
                         "status":  "open"
                     },
                     {
+                        "location":  "Wisconsin",
+                        "date":  "7/13/2027",
+                        "dateSort":  "2027-07-13",
+                        "endSort":  "2027-07-14",
+                        "endDisp":  "7/14/2027",
+                        "type":  "PF",
+                        "course":  "Planet Fitness",
+                        "total":  12,
+                        "booked":  0,
+                        "open":  12,
+                        "status":  "open"
+                    },
+                    {
                         "location":  "Pennsylvania",
                         "date":  "10/6/2026",
                         "dateSort":  "2026-10-06",
@@ -198,19 +224,6 @@
                         "status":  "open"
                     },
                     {
-                        "location":  "Texas",
-                        "date":  "3/3/2026",
-                        "dateSort":  "2026-03-03",
-                        "endSort":  "2026-03-04",
-                        "endDisp":  "3/4/2026",
-                        "type":  "PF",
-                        "course":  "Planet Fitness",
-                        "total":  10,
-                        "booked":  6,
-                        "open":  4,
-                        "status":  "half"
-                    },
-                    {
                         "location":  "Wisconsin",
                         "date":  "3/10/2026",
                         "dateSort":  "2026-03-10",
@@ -225,36 +238,23 @@
                     },
                     {
                         "location":  "Texas",
+                        "date":  "3/3/2026",
+                        "dateSort":  "2026-03-03",
+                        "endSort":  "2026-03-04",
+                        "endDisp":  "3/4/2026",
+                        "type":  "PF",
+                        "course":  "Planet Fitness",
+                        "total":  10,
+                        "booked":  6,
+                        "open":  4,
+                        "status":  "half"
+                    },
+                    {
+                        "location":  "Texas",
                         "date":  "5/19/2026",
                         "dateSort":  "2026-05-19",
                         "endSort":  "2026-05-20",
                         "endDisp":  "5/20/2026",
-                        "type":  "PF",
-                        "course":  "Planet Fitness",
-                        "total":  11,
-                        "booked":  11,
-                        "open":  0,
-                        "status":  "full"
-                    },
-                    {
-                        "location":  "Wisconsin",
-                        "date":  "7/13/2027",
-                        "dateSort":  "2027-07-13",
-                        "endSort":  "2027-07-14",
-                        "endDisp":  "7/14/2027",
-                        "type":  "PF",
-                        "course":  "Planet Fitness",
-                        "total":  12,
-                        "booked":  0,
-                        "open":  12,
-                        "status":  "open"
-                    },
-                    {
-                        "location":  "Wisconsin",
-                        "date":  "6/2/2026",
-                        "dateSort":  "2026-06-02",
-                        "endSort":  "2026-06-03",
-                        "endDisp":  "6/3/2026",
                         "type":  "PF",
                         "course":  "Planet Fitness",
                         "total":  11,
@@ -276,17 +276,17 @@
                         "status":  "full"
                     },
                     {
-                        "location":  "California",
-                        "date":  "10/26/2027",
-                        "dateSort":  "2027-10-26",
-                        "endSort":  "2027-10-27",
-                        "endDisp":  "10/27/2027",
+                        "location":  "Wisconsin",
+                        "date":  "6/2/2026",
+                        "dateSort":  "2026-06-02",
+                        "endSort":  "2026-06-03",
+                        "endDisp":  "6/3/2026",
                         "type":  "PF",
                         "course":  "Planet Fitness",
-                        "total":  12,
-                        "booked":  0,
-                        "open":  12,
-                        "status":  "open"
+                        "total":  11,
+                        "booked":  11,
+                        "open":  0,
+                        "status":  "full"
                     },
                     {
                         "location":  "California",
@@ -315,19 +315,6 @@
                         "status":  "open"
                     },
                     {
-                        "location":  "Pennsylvania",
-                        "date":  "8/18/2026",
-                        "dateSort":  "2026-08-18",
-                        "endSort":  "2026-08-19",
-                        "endDisp":  "8/19/2026",
-                        "type":  "PF",
-                        "course":  "Planet Fitness",
-                        "total":  12,
-                        "booked":  12,
-                        "open":  0,
-                        "status":  "full"
-                    },
-                    {
                         "location":  "California",
                         "date":  "5/5/2026",
                         "dateSort":  "2026-05-05",
@@ -339,6 +326,19 @@
                         "booked":  7,
                         "open":  3,
                         "status":  "low"
+                    },
+                    {
+                        "location":  "Pennsylvania",
+                        "date":  "8/18/2026",
+                        "dateSort":  "2026-08-18",
+                        "endSort":  "2026-08-19",
+                        "endDisp":  "8/19/2026",
+                        "type":  "PF",
+                        "course":  "Planet Fitness",
+                        "total":  12,
+                        "booked":  12,
+                        "open":  0,
+                        "status":  "full"
                     }
                 ]
 }
